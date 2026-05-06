@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Snake Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="settings-panel" class="hidden">
+        <div class="settings-backdrop"></div>
+        <div class="settings-modal">
+            <div class="settings-header">
+                <span>&#9881; Settings</span>
+                <button id="settings-close" aria-label="Close settings">&times;</button>
+            </div>
+            <div class="settings-body">
+                <div class="setting-group">
+                    <div class="setting-label">Target FPS</div>
+                    <div class="fps-grid">
+                        <button class="fps-btn" data-fps="30">30</button>
+                        <button class="fps-btn selected" data-fps="60">60</button>
+                        <button class="fps-btn" data-fps="120">120</button>
+                        <button class="fps-btn" data-fps="unlimited">&#8734;</button>
+                    </div>
+                    <div class="custom-fps-row">
+                        <input type="number" id="custom-fps-input" placeholder="Custom" min="1" max="500">
+                        <button id="apply-custom">Set</button>
+                    </div>
+                </div>
+                <div class="setting-group">
+                    <div class="setting-label">Visual Effects</div>
+                    <label class="toggle-row">
+                        <span>Glow / shadows</span>
+                        <input type="checkbox" id="toggle-shadows" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <label class="toggle-row">
+                        <span>Food pulse animation</span>
+                        <input type="checkbox" id="toggle-pulse" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <label class="toggle-row">
+                        <span>Grid lines</span>
+                        <input type="checkbox" id="toggle-grid" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <div class="setting-group">
+                    <div class="setting-label">Display</div>
+                    <label class="toggle-row">
+                        <span>Show FPS counter</span>
+                        <input type="checkbox" id="toggle-fps" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="pause-overlay" class="hidden">
+        <div class="pause-text">PAUSED</div>
+        <div class="pause-hint">Tap &#9654; to resume</div>
+    </div>
+
+    <main>
+        <section>
+            <div class="infos">
+                <div class="infos-left">
+                    <div id="fps-counter" class="info">FPS: 0</div>
+                    <div class="info">
+                        <h3>High Score:</h3>
+                        <span id="high-score">0</span>
+                    </div>
+                </div>
+                <div class="info">
+                    <h3>Score:</h3>
+                    <span id="score">0</span>
+                </div>
+                <div class="infos-right">
+                    <div class="info">
+                        <h3>Time:</h3>
+                        <span id="time">00:00</span>
+                    </div>
+                    <div id="top-right">
+                        <button id="settings-btn" aria-label="Settings">&#9881;</button>
+                        <button id="pause-btn" class="hidden" aria-label="Pause">&#9208;</button>
+                    </div>
+                </div>
+            </div>
+            <div class="board">
+                <canvas id="game-canvas"></canvas>
+                <div id="game-over-overlay">
+                    <h1>GAME OVER</h1>
+                    <p>Score: <span id="final-score">0</span></p>
+                    <p id="restart-hint">Tap or press any key to restart</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="server.js"></script>
+</body>
+</html>
