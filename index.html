@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Snake Game</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -63,6 +64,10 @@
         <div class="pause-hint">Tap &#9654; to resume</div>
     </div>
 
+    <div id="countdown-overlay" class="hidden">
+        <div class="countdown-text">3</div>
+    </div>
+
     <main>
         <section>
             <div class="infos">
@@ -98,6 +103,10 @@
             </div>
         </section>
     </main>
-    <script src="server.js"></script>
+    <script src="audio.js"></script>
+    <script src="settings.js"></script>
+    <script src="renderer.js"></script>
+    <script src="input.js"></script>
+    <script src="game.js"></script>
 </body>
 </html>
